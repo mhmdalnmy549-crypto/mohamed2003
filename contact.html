@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>تواصل معنا — صالون محمد النعمي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --gold: #C9A84C; --gold-light: #E8C96B;
+      --black: #0A0A0A; --dark: #111;
+      --card-bg: #161616; --text: #F5F5F5; --muted: #888;
+      --input-bg: #1a1a1a; --border: rgba(201,168,76,0.2);
+    }
+    body { background: var(--black); color: var(--text); font-family: 'Cairo', sans-serif; }
+
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 60px;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    .logo { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .logo-icon { width: 44px; height: 44px; border: 2px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .logo-text span:first-child { display: block; font-size: 18px; font-weight: 700; color: var(--gold); }
+    .logo-text span:last-child { display: block; font-size: 11px; color: var(--muted); letter-spacing: 2px; }
+    nav a { color: var(--muted); text-decoration: none; margin-right: 32px; font-size: 13px; letter-spacing: 1px; transition: color 0.3s; }
+    nav a:hover, nav a.active { color: var(--gold); }
+
+    .page-hero {
+      padding: 160px 60px 80px; text-align: center; position: relative; overflow: hidden;
+    }
+    .page-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center top, rgba(201,168,76,0.1), transparent 60%);
+    }
+    .page-eyebrow { color: var(--gold); font-size: 12px; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 16px; }
+    .page-title { font-size: clamp(36px, 5vw, 64px); font-weight: 900; margin-bottom: 20px; }
+    .page-title .gold { color: var(--gold); }
+    .gold-line { width: 60px; height: 2px; background: var(--gold); margin: 24px auto; }
+    .page-desc { color: var(--muted); font-size: 16px; max-width: 560px; margin: 0 auto; line-height: 1.9; }
+
+    /* CONTACT CARDS */
+    .contact-cards {
+      padding: 20px 60px 60px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      max-width: 1200px; margin: 0 auto;
+    }
+
+    .contact-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 36px 28px;
+      text-align: center;
+      transition: all 0.3s;
+      position: relative; overflow: hidden;
+      text-decoration: none; color: inherit;
+      display: block;
+    }
+    .contact-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 0; background: rgba(201,168,76,0.05);
+      transition: height 0.3s;
+    }
+    .contact-card:hover { border-color: rgba(201,168,76,0.35); transform: translateY(-4px); }
+    .contact-card:hover::after { height: 100%; }
+
+    .contact-card-icon {
+      font-size: 40px; margin-bottom: 18px;
+      display: block; position: relative; z-index: 1;
+    }
+    .contact-card-label {
+      font-size: 12px; color: var(--gold);
+      letter-spacing: 3px; text-transform: uppercase;
+      margin-bottom: 10px; position: relative; z-index: 1;
+    }
+    .contact-card-value {
+      font-size: 15px; font-weight: 600; position: relative; z-index: 1;
+      line-height: 1.6;
+    }
+    .contact-card-sub { font-size: 12px; color: var(--muted); margin-top: 6px; position: relative; z-index: 1; }
+
+    /* MAIN CONTENT: FORM + MAP */
+    .contact-main {
+      padding: 0 60px 100px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      max-width: 1200px; margin: 0 auto;
+    }
+
+    /* MESSAGE FORM */
+    .msg-form-wrap {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 48px;
+      position: relative; overflow: hidden;
+    }
+    .msg-form-wrap::before {
+      content: '';
+      position: absolute; top: 0; right: 0; left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .form-title {
+      font-size: 22px; font-weight: 700; margin-bottom: 8px;
+    }
+    .form-title .gold { color: var(--gold); }
+    .form-subtitle { font-size: 14px; color: var(--muted); margin-bottom: 32px; line-height: 1.7; }
+
+    .form-group { margin-bottom: 22px; }
+    label {
+      display: block; font-size: 12px; color: var(--muted);
+      letter-spacing: 2px; margin-bottom: 10px; text-transform: uppercase;
+    }
+    input, select, textarea {
+      width: 100%; background: var(--input-bg);
+      border: 1px solid rgba(201,168,76,0.15);
+      color: var(--text); font-family: 'Cairo', sans-serif;
+      font-size: 14px; padding: 14px 18px;
+      outline: none; transition: all 0.3s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold); background: #1e1e1e;
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.08);
+    }
+    textarea { resize: vertical; min-height: 130px; }
+
+    .subject-btns {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px;
+    }
+    .subject-btn {
+      padding: 9px 18px; border: 1px solid rgba(201,168,76,0.2);
+      background: transparent; color: var(--muted);
+      font-family: 'Cairo', sans-serif; font-size: 13px;
+      cursor: pointer; transition: all 0.25s;
+    }
+    .subject-btn:hover, .subject-btn.selected {
+      background: var(--gold); color: var(--black); border-color: var(--gold); font-weight: 700;
+    }
+
+    .rating-wrap { display: flex; gap: 8px; margin-top: 8px; }
+    .star-btn {
+      font-size: 28px; cursor: pointer; background: none; border: none;
+      color: #333; transition: color 0.2s; font-family: sans-serif;
+    }
+    .star-btn.lit { color: var(--gold); }
+
+    .btn-submit {
+      width: 100%; background: var(--gold); color: var(--black);
+      border: none; cursor: pointer; font-family: 'Cairo', sans-serif;
+      font-size: 15px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; padding: 18px;
+      transition: all 0.3s; margin-top: 8px;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 14px 100%);
+    }
+    .btn-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    /* INFO COLUMN */
+    .contact-info-col { display: flex; flex-direction: column; gap: 24px; }
+
+    /* MAP PLACEHOLDER */
+    .map-placeholder {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      height: 260px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 12px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .map-placeholder::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 30px, rgba(201,168,76,0.03) 30px, rgba(201,168,76,0.03) 31px),
+        repeating-linear-gradient(90deg, transparent, transparent 30px, rgba(201,168,76,0.03) 30px, rgba(201,168,76,0.03) 31px);
+    }
+    .map-pin { font-size: 48px; position: relative; z-index: 1; }
+    .map-label { font-size: 15px; font-weight: 600; position: relative; z-index: 1; }
+    .map-sub { font-size: 13px; color: var(--muted); position: relative; z-index: 1; }
+    .map-btn {
+      position: relative; z-index: 1;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--gold); color: var(--black);
+      padding: 10px 24px; font-size: 13px; font-weight: 700;
+      text-decoration: none; margin-top: 8px;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 10px 100%);
+    }
+
+    /* SOCIAL LINKS */
+    .social-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 32px;
+    }
+    .social-card-title { font-size: 16px; font-weight: 700; color: var(--gold); margin-bottom: 20px; }
+    .social-links { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .social-link {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--input-bg);
+      border: 1px solid rgba(201,168,76,0.1);
+      padding: 14px 16px;
+      text-decoration: none; color: var(--text);
+      font-size: 13px; font-weight: 600;
+      transition: all 0.3s;
+    }
+    .social-link:hover { border-color: var(--gold); color: var(--gold); }
+    .social-link-icon { font-size: 22px; }
+
+    /* FAQ */
+    .faq-section { padding: 0 60px 100px; max-width: 1200px; margin: 0 auto; }
+    .section-title-wrap { text-align: center; margin-bottom: 50px; }
+    .section-eyebrow { color: var(--gold); font-size: 11px; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 14px; }
+    .section-title { font-size: clamp(28px, 4vw, 40px); font-weight: 900; }
+    .section-title .gold { color: var(--gold); }
+    .gold-line2 { width: 60px; height: 2px; background: var(--gold); margin: 20px auto 0; }
+
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .faq-item {
+      background: var(--card-bg);
+      border: 1px solid rgba(201,168,76,0.1);
+      padding: 28px;
+      cursor: pointer; transition: border-color 0.3s;
+    }
+    .faq-item:hover { border-color: rgba(201,168,76,0.3); }
+    .faq-q {
+      font-size: 15px; font-weight: 700;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 12px;
+    }
+    .faq-arrow { color: var(--gold); font-size: 18px; flex-shrink: 0; transition: transform 0.3s; }
+    .faq-item.open .faq-arrow { transform: rotate(45deg); }
+    .faq-a {
+      font-size: 13px; color: var(--muted); line-height: 1.9;
+      max-height: 0; overflow: hidden; transition: max-height 0.4s, margin-top 0.3s;
+    }
+    .faq-item.open .faq-a { max-height: 200px; margin-top: 16px; }
+
+    /* SUCCESS POPUP */
+    .popup-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.85); z-index: 999;
+      align-items: center; justify-content: center;
+    }
+    .popup-overlay.show { display: flex; }
+    .popup-box {
+      background: var(--card-bg); border: 1px solid var(--gold);
+      padding: 56px 48px; text-align: center; max-width: 420px; width: 90%;
+    }
+    .popup-check { font-size: 64px; margin-bottom: 20px; }
+    .popup-title { font-size: 24px; font-weight: 900; margin-bottom: 12px; }
+    .popup-desc { color: var(--muted); font-size: 15px; line-height: 1.8; margin-bottom: 28px; }
+    .popup-close {
+      background: var(--gold); color: var(--black); border: none;
+      padding: 12px 32px; font-family: 'Cairo', sans-serif;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+
+    footer {
+      background: var(--dark);
+      border-top: 1px solid rgba(201,168,76,0.15);
+      padding: 40px 60px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    footer p { font-size: 13px; color: var(--muted); }
+    .footer-gold { color: var(--gold); font-weight: 700; }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+    @media(max-width: 900px) {
+      .contact-cards { grid-template-columns: repeat(2,1fr); padding: 20px 24px 40px; }
+      .contact-main { grid-template-columns: 1fr; padding: 0 24px 60px; }
+      .faq-section { padding: 0 24px 60px; }
+      .faq-grid { grid-template-columns: 1fr; }
+    }
+    @media(max-width: 768px) {
+      header { padding: 16px 24px; }
+      nav { display: none; }
+      .page-hero { padding: 120px 24px 60px; }
+      .msg-form-wrap { padding: 32px 24px; }
+      .social-links { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 12px; text-align: center; padding: 30px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">
+      <div class="logo-icon">✂️</div>
+      <div class="logo-text">
+        <span>VIPمحمد النعمي</span>
+        <span>BARBER STUDIO</span>
+      </div>
+    </a>
+    <nav>
+      <a href="services.html">الخدمات</a>
+      <a href="gallery.html">المعرض</a>
+      <a href="booking.html">احجز موعد</a>
+      <a href="contact.html" class="active">اتصل بنا</a>
+    </nav>
+  </header>
+
+  <section class="page-hero">
+    <p class="page-eyebrow">نحن هنا</p>
+    <h1 class="page-title">تواصل <span class="gold">معنا</span></h1>
+    <div class="gold-line"></div>
+    <p class="page-desc">فريقنا جاهز للإجابة على استفساراتك وتلبية احتياجاتك في أقرب وقت</p>
+  </section>
+
+  <!-- CONTACT CARDS -->
+  <div class="contact-cards">
+    <a href="tel:+218912345678" class="contact-card">
+      <span class="contact-card-icon">📞</span>
+      <div class="contact-card-label">اتصل بنا</div>
+      <div class="contact-card-value">+218 947008081</div>
+      <div class="contact-card-sub">متاح خلال ساعات العمل</div>
+    </a>
+    <a href="https://wa.me/218912345678" class="contact-card" target="_blank">
+      <span class="contact-card-icon">💬</span>
+      <div class="contact-card-label">واتساب</div>
+      <div class="contact-card-value">+218 947008081</div>
+      <div class="contact-card-sub">رد سريع خلال ساعة</div>
+    </a>
+    <div class="contact-card">
+      <span class="contact-card-icon">📍</span>
+      <div class="contact-card-label">الموقع</div>
+      <div class="contact-card-value">شارع غوط الديس وادي الربيع <br>طرابلس، ليبيا</div>
+    </div>
+    <div class="contact-card">
+      <span class="contact-card-icon">🕐</span>
+      <div class="contact-card-label">أوقات العمل</div>
+      <div class="contact-card-value">9 ص — 9 م</div>
+      <div class="contact-card-sub">السبت — الخميس</div>
+    </div>
+  </div>
+
+  <!-- MAIN: FORM + INFO -->
+  <div class="contact-main">
+
+    <!-- MESSAGE FORM -->
+    <div class="msg-form-wrap">
+      <h2 class="form-title">أرسل لنا <span class="gold">رسالة</span></h2>
+      <p class="form-subtitle">سواء كان سؤالاً أو اقتراحاً أو شكوى، نحن نستمع إليك ونهتم برأيك</p>
+
+      <div class="form-group">
+        <label>اسمك الكريم *</label>
+        <input type="text" id="c-name" placeholder="محمد ..." />
+      </div>
+
+      <div class="form-group">
+        <label>رقم الهاتف *</label>
+        <input type="tel" id="c-phone" placeholder="+218 91 ..." />
+      </div>
+
+      <div class="form-group">
+        <label>موضوع الرسالة</label>
+        <div class="subject-btns">
+          <button class="subject-btn" onclick="selectSubject(this)">استفسار عام</button>
+          <button class="subject-btn" onclick="selectSubject(this)">سؤال عن خدمة</button>
+          <button class="subject-btn" onclick="selectSubject(this)">اقتراح</button>
+          <button class="subject-btn" onclick="selectSubject(this)">شكوى</button>
+          <button class="subject-btn" onclick="selectSubject(this)">شراكة</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>رسالتك *</label>
+        <textarea id="c-message" placeholder="اكتب رسالتك هنا..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>قيّم تجربتك السابقة (اختياري)</label>
+        <div class="rating-wrap">
+          <button class="star-btn" onclick="rate(1)">★</button>
+          <button class="star-btn" onclick="rate(2)">★</button>
+          <button class="star-btn" onclick="rate(3)">★</button>
+          <button class="star-btn" onclick="rate(4)">★</button>
+          <button class="star-btn" onclick="rate(5)">★</button>
+        </div>
+      </div>
+
+      <button class="btn-submit" onclick="submitContact()">
+        ✉ إرسال الرسالة
+      </button>
+    </div>
+
+    <!-- INFO COLUMN -->
+    <div class="contact-info-col">
+
+      <!-- MAP -->
+      <div class="map-placeholder">
+        <div class="map-pin">📍</div>
+        <div class="map-label">صالون محمد النعمي</div>
+        <div class="map-sub">وادي الربيع</div>
+        <a href="https://maps.google.com" target="_blank" class="map-btn">🗺 فتح الخريطة</a>
+      </div>
+
+      <!-- SOCIAL -->
+      <div class="social-card">
+        <div class="social-card-title">📲 تابعنا على وسائل التواصل</div>
+        <div class="social-links">
+          <a href="#" class="social-link"><span class="social-link-icon">📘</span> فيسبوك</a>
+          <a href="#" class="social-link"><span class="social-link-icon">📷</span> إنستغرام</a>
+          <a href="#" class="social-link"><span class="social-link-icon">🎵</span> تيك توك</a>
+          <a href="#" class="social-link"><span class="social-link-icon">▶️</span> يوتيوب</a>
+        </div>
+      </div>
+
+      <!-- QUICK BOOKING -->
+      <div style="background:rgba(201,168,76,0.06); border:1px solid rgba(201,168,76,0.25); padding:32px; text-align:center;">
+        <div style="font-size:36px; margin-bottom:12px;">✂️</div>
+        <h3 style="font-size:18px; font-weight:700; margin-bottom:10px;">جاهز للحجز؟</h3>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:20px; line-height:1.8;">لا تضيع وقتك — احجز موعدك الآن بضغطة واحدة</p>
+        <a href="booking.html" style="display:inline-flex; align-items:center; gap:8px; background:var(--gold); color:var(--black); padding:13px 32px; font-size:14px; font-weight:700; text-decoration:none; letter-spacing:1px; clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 100%, 12px 100%);">احجز الآن ←</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-section">
+    <div class="section-title-wrap">
+      <p class="section-eyebrow">أسئلة شائعة</p>
+      <h2 class="section-title">الأسئلة الأكثر <span class="gold">شيوعاً</span></h2>
+      <div class="gold-line2"></div>
+    </div>
+
+    <div class="faq-grid">
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">هل يجب الحجز المسبق؟ <span class="faq-arrow">+</span></div>
+        <div class="faq-a">الحجز المسبق مستحسن جداً لضمان الحصول على وقتك المفضل. يمكنك الحضور مباشرة لكن قد تحتاج للانتظار حسب توفر الحلاق.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">ما هي طرق الدفع المقبولة؟ <span class="faq-arrow">+</span></div>
+        <div class="faq-a">نقبل الدفع النقدي بالدينار الليبي. كما نتيح في المستقبل القريب الدفع الإلكتروني عبر تطبيقات المحافظ الرقمية.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">هل تقدمون خدمات للأطفال؟ <span class="faq-arrow">+</span></div>
+        <div class="faq-a">نعم، لدينا خدمة خاصة لقصة شعر الأطفال بسعر مخفض وبيئة مريحة ومناسبة لهم، ويشمل ذلك الأطفال من عمر 3 سنوات وما فوق.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">ما هي مدة الجلسة الواحدة؟ <span class="faq-arrow">+</span></div>
+        <div class="faq-a">تتراوح مدة الجلسة بين 20 و120 دقيقة حسب الخدمة المطلوبة. القصة الكلاسيكية تستغرق حوالي 30 دقيقة، وعلاج الكيراتين قد يصل إلى ساعتين.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">هل يمكن إلغاء الحجز؟ <span class="faq-arrow">+</span></div>
+        <div class="faq-a">يمكنك إلغاء موعدك أو تغييره قبل 24 ساعة على الأقل من الموعد المحدد. في حال التأخر يرجى التواصل معنا مسبقاً.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">هل تقدمون خدمات للعرسان <span class="faq-arrow">+</span></div>
+        <div class="faq-a">نعم! نقدم خدمات الحلاقة المنزلية بطلب مسبق للأفراد وللمناسبات. تواصل معنا لمعرفة التفاصيل والأسعار الخاصة.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS POPUP -->
+  <div class="popup-overlay" id="popup">
+    <div class="popup-box">
+      <div class="popup-check">✅</div>
+      <h3 class="popup-title">تم إرسال رسالتك!</h3>
+      <p class="popup-desc">شكراً لتواصلك معنا. سيرد عليك فريقنا في أقرب وقت ممكن.</p>
+      <button class="popup-close" onclick="document.getElementById('popup').classList.remove('show')">حسناً</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 <span class="footer-gold">صالون محمد النعمي</span> — جميع الحقوق محفوظة</p>
+    <p style="color:#444; font-size:12px;">للحلاقات العصرية ✂</p>
+  </footer>
+
+  <script>
+    function selectSubject(btn) {
+      document.querySelectorAll('.subject-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+
+    let currentRating = 0;
+    function rate(n) {
+      currentRating = n;
+      document.querySelectorAll('.star-btn').forEach((btn, i) => {
+        btn.classList.toggle('lit', i < n);
+      });
+    }
+
+    function toggleFaq(el) {
+      el.classList.toggle('open');
+    }
+
+    function submitContact() {
+      const name = document.getElementById('c-name').value.trim();
+      const phone = document.getElementById('c-phone').value.trim();
+      const msg = document.getElementById('c-message').value.trim();
+      if (!name || !phone || !msg) {
+        alert('يرجى تعبئة الحقول المطلوبة!');
+        return;
+      }
+      document.getElementById('popup').classList.add('show');
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>صالون محمد النعمي للحلاقات العصرية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C96B;
+      --black: #0A0A0A;
+      --dark: #111111;
+      --card-bg: #161616;
+      --text: #F5F5F5;
+      --muted: #888;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 60px;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+
+    .logo {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .logo-icon {
+      width: 44px; height: 44px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .logo-text { line-height: 1.2; }
+    .logo-text span:first-child {
+      display: block; font-size: 18px; font-weight: 700; color: var(--gold);
+    }
+    .logo-text span:last-child {
+      display: block; font-size: 11px; color: var(--muted); letter-spacing: 2px;
+    }
+
+    nav a {
+      color: var(--muted); text-decoration: none; margin-right: 32px;
+      font-size: 13px; letter-spacing: 1px; transition: color 0.3s;
+    }
+    nav a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 120px 60px 60px;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+        linear-gradient(180deg, #0A0A0A 0%, #111 100%);
+    }
+
+    /* Diagonal gold stripe */
+    .hero-stripe {
+      position: absolute;
+      top: -100px; right: 30%;
+      width: 2px; height: 140%;
+      background: linear-gradient(180deg, transparent, var(--gold), transparent);
+      transform: rotate(15deg);
+      opacity: 0.3;
+    }
+    .hero-stripe-2 {
+      position: absolute;
+      top: -100px; right: 28%;
+      width: 1px; height: 140%;
+      background: linear-gradient(180deg, transparent, var(--gold-light), transparent);
+      transform: rotate(15deg);
+      opacity: 0.15;
+    }
+
+    /* Scissors animation */
+    .scissors-deco {
+      position: absolute;
+      left: 48%; top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 320px;
+      opacity: 0.03;
+      animation: rotateSlow 20s linear infinite;
+      pointer-events: none;
+      user-select: none;
+    }
+    @keyframes rotateSlow {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to   { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 680px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 12px;
+      color: var(--gold); font-size: 12px; letter-spacing: 4px;
+      text-transform: uppercase; margin-bottom: 28px;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block;
+      width: 40px; height: 1px; background: var(--gold);
+    }
+
+    .hero-title {
+      font-family: 'Cairo', sans-serif;
+      font-size: clamp(42px, 6vw, 80px);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .hero-title .gold { color: var(--gold); }
+
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(18px, 2.5vw, 26px);
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    .hero-desc {
+      font-size: 15px; color: #777; line-height: 1.9;
+      max-width: 500px; margin-bottom: 48px;
+    }
+
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 14px;
+      background: var(--gold);
+      color: var(--black);
+      padding: 16px 36px;
+      font-size: 14px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; text-decoration: none;
+      transition: all 0.3s;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 14px 100%);
+    }
+    .hero-cta:hover {
+      background: var(--gold-light);
+      transform: translateX(-4px);
+    }
+
+    .hero-stats {
+      display: flex; gap: 48px; margin-top: 56px;
+    }
+    .stat-item { }
+    .stat-num {
+      font-size: 36px; font-weight: 900; color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* ── SECTION TITLE ── */
+    .section-title-wrap {
+      text-align: center; margin-bottom: 60px;
+    }
+    .section-eyebrow {
+      color: var(--gold); font-size: 11px; letter-spacing: 5px;
+      text-transform: uppercase; margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 900; line-height: 1.1;
+    }
+    .section-title .gold { color: var(--gold); }
+    .gold-line {
+      width: 60px; height: 2px; background: var(--gold);
+      margin: 20px auto 0;
+    }
+
+    /* ── CARDS SECTION ── */
+    .cards-section {
+      padding: 100px 60px;
+      position: relative;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid rgba(201,168,76,0.12);
+      padding: 44px 40px;
+      text-decoration: none; color: inherit;
+      overflow: hidden;
+      transition: all 0.4s;
+      display: block;
+      cursor: pointer;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 0; height: 3px;
+      background: var(--gold);
+      transition: width 0.4s;
+    }
+    .card:hover::before { width: 100%; }
+
+    .card::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at top right, rgba(201,168,76,0.05), transparent 60%);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .card:hover::after { opacity: 1; }
+
+    .card:hover {
+      border-color: rgba(201,168,76,0.35);
+      transform: translateY(-4px);
+    }
+
+    .card-num {
+      font-size: 11px; color: rgba(201,168,76,0.4);
+      letter-spacing: 4px; margin-bottom: 24px;
+    }
+
+    .card-icon {
+      font-size: 42px; margin-bottom: 20px;
+      display: block;
+    }
+
+    .card-title {
+      font-size: 22px; font-weight: 700;
+      margin-bottom: 12px; color: var(--text);
+    }
+
+    .card-desc {
+      font-size: 14px; color: #666;
+      line-height: 1.8; margin-bottom: 28px;
+    }
+
+    .card-link {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--gold); font-size: 13px;
+      letter-spacing: 2px; text-transform: uppercase;
+    }
+    .card-link-arrow {
+      transition: transform 0.3s;
+    }
+    .card:hover .card-link-arrow { transform: translateX(-6px); }
+
+    .card-bg-icon {
+      position: absolute;
+      left: -10px; bottom: -20px;
+      font-size: 120px; opacity: 0.03;
+      pointer-events: none;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid rgba(201,168,76,0.15);
+      padding: 40px 60px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    footer p { font-size: 13px; color: var(--muted); }
+    .footer-gold { color: var(--gold); font-weight: 700; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+    /* Fade-in animation */
+    .fade-up {
+      opacity: 0; transform: translateY(30px);
+      animation: fadeUp 0.8s ease forwards;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.25s; }
+    .delay-3 { animation-delay: 0.4s; }
+    .delay-4 { animation-delay: 0.55s; }
+    .delay-5 { animation-delay: 0.7s; }
+
+    @media(max-width: 768px) {
+      header { padding: 16px 24px; }
+      nav { display: none; }
+      .hero { padding: 100px 24px 60px; }
+      .hero-stats { gap: 28px; flex-wrap: wrap; }
+      .cards-section { padding: 60px 24px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <div class="logo-icon">✂️</div>
+      <div class="logo-text">
+        <span>محمد النعمي</span>
+        <span>BARBER STUDIO</span>
+      </div>
+    </div>
+    <nav>
+      <a href="services.html">الخدمات</a>
+      <a href="gallery.html">المعرض</a>
+      <a href="booking.html">احجز موعد</a>
+      <a href="contact.html">اتصل بنا</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-stripe"></div>
+    <div class="hero-stripe-2"></div>
+    <div class="scissors-deco">✂</div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow fade-up">صالون الحلاقة الأول</div>
+      <h1 class="hero-title fade-up delay-1">
+        فن الحلاقة<br><span class="gold">العصرية</span>
+      </h1>
+      <p class="hero-subtitle fade-up delay-2">حيث الأناقة تلتقي بالإبداع</p>
+      <p class="hero-desc fade-up delay-3">
+        نقدّم لك تجربة حلاقة فريدة تجمع بين أحدث الصيحات العالمية والأسلوب الرجولي الراقي.
+        في صالون محمد النعمي، كل قصّة شعر هي لوحة فنية.
+      </p>
+      <a href="booking.html" class="hero-cta fade-up delay-4">
+        ✂ احجز موعدك الآن
+      </a>
+
+      <div class="hero-stats fade-up delay-5">
+        <div class="stat-item">
+          <div class="stat-num">+500</div>
+          <div class="stat-label">عميل راضٍ</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">10+</div>
+          <div class="stat-label">سنوات خبرة</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">30+</div>
+          <div class="stat-label">تسريحة عصرية</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDS SECTION -->
+  <section class="cards-section">
+    <div class="section-title-wrap">
+      <p class="section-eyebrow">استكشف</p>
+      <h2 class="section-title">ماذا نقدّم <span class="gold">لك</span></h2>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="cards-grid">
+
+      <!-- Card 1: Services -->
+      <a href="services.html" class="card">
+        <div class="card-num">01</div>
+        <span class="card-icon">💈</span>
+        <h3 class="card-title">خدماتنا</h3>
+        <p class="card-desc">
+          تشكيلة واسعة من خدمات الحلاقة والعناية بالشعر واللحية تناسب كل الأذواق العصرية.
+          قصات كلاسيكية وحديثة، تشكيل اللحية، وعلاجات الشعر.
+        </p>
+        <div class="card-link">
+          اكتشف الخدمات <span class="card-link-arrow">←</span>
+        </div>
+        <div class="card-bg-icon">💈</div>
+      </a>
+
+      <!-- Card 2: Gallery -->
+      <a href="gallery.html" class="card">
+        <div class="card-num">02</div>
+        <span class="card-icon">🖼️</span>
+        <h3 class="card-title">معرض الأعمال</h3>
+        <p class="card-desc">
+          شاهد أحدث إبداعاتنا وقصات شعرنا المميزة. كل صورة تحكي قصة إبداع وأناقة
+          تعكس مستوى الاحترافية التي نقدّمها.
+        </p>
+        <div class="card-link">
+          تصفح المعرض <span class="card-link-arrow">←</span>
+        </div>
+        <div class="card-bg-icon">🖼️</div>
+      </a>
+
+      <!-- Card 3: Booking -->
+      <a href="booking.html" class="card">
+        <div class="card-num">03</div>
+        <span class="card-icon">📅</span>
+        <h3 class="card-title">احجز موعدك</h3>
+        <p class="card-desc">
+          احجز موعدك بسهولة وسرعة، اختر الخدمة المناسبة والوقت الذي يناسبك.
+          نضمن لك وقتاً مريحاً بدون انتظار.
+        </p>
+        <div class="card-link">
+          احجز الآن <span class="card-link-arrow">←</span>
+        </div>
+        <div class="card-bg-icon">📅</div>
+      </a>
+
+      <!-- Card 4: Contact -->
+      <a href="contact.html" class="card">
+        <div class="card-num">04</div>
+        <span class="card-icon">📍</span>
+        <h3 class="card-title">تواصل معنا</h3>
+        <p class="card-desc">
+          هل لديك استفسار أو تريد معرفة المزيد؟ فريقنا دائماً مستعد لخدمتك.
+          تواصل معنا عبر الهاتف أو زورنا مباشرة في الصالون.
+        </p>
+        <div class="card-link">
+          تواصل الآن <span class="card-link-arrow">←</span>
+        </div>
+        <div class="card-bg-icon">📍</div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 <span class="footer-gold">صالون محمد النعمي</span> — افضل الحلاقات</p>
+    <p style="color:#444; font-size:12px;">للحلاقات العصرية ✂</p>
+  </footer>
+
+</body>
+</html>
